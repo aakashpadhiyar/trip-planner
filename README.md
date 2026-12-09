@@ -29,6 +29,8 @@ then open http://localhost:8765 (no install, no dependencies — Node 18+).
 
 **Plain mode:** open `index.html` directly in a browser. Works, but slower (see providers below).
 
+> **GitHub Pages:** the hosted site is static, so it needs the Cloudflare Worker below to reach the free Kilo AI (Pollinations rejects website requests). Without it, search, map and place suggestions still work but generating a plan shows an error.
+
 ## Project structure
 
 ```
@@ -36,7 +38,8 @@ index.html
 css/style.css
 js/app.js
 assets/        icon.svg (favicon), icon-512.png, logo.svg, logo.png
-server.js      static server + proxy for the Kilo free AI gateway
+server.js      local static server + proxy for the Kilo free AI gateway
+worker/        Cloudflare Worker version of that proxy (for GitHub Pages)
 ```
 
 ## AI providers (all free, no key)
@@ -49,6 +52,16 @@ Tried in order, with automatic fallback on any error (429, 5xx, bad JSON):
 | **Pollinations** | direct from the browser | Fallback, **works only from `file://` / localhost** — from a website (e.g. GitHub Pages) it answers `403 Missing Turnstile token`. Capped at ~1500 tokens per reply and 1 reply per 45 s per IP, so parts run one at a time (~2 min). |
 
 Tested and **not usable** without an account or credits: `g4f.space` (402 "no cake credits"), `gen.pollinations.ai` (401, needs a key), Kilo `/api/gateway` (401). Puter.js is a browser SDK that needs the visitor to sign in; not wired in. Kilo exposes no rate-limit headers, so the actual limit is unknown.
+
+## Deploy the AI proxy for GitHub Pages (Cloudflare Worker, free)
+
+```bash
+cd worker
+npx wrangler login      # once, opens the browser
+npx wrangler deploy     # prints https://trip-planner-ai.<you>.workers.dev
+```
+
+Paste that URL into `const WORKER = ''` in `js/app.js`, commit and push. The Worker only forwards chat requests from `https://aakashpadhiyar.github.io` (and localhost), fixes the model to `kilo-auto/free`, caps output at 8000 tokens and rejects bodies over 20 KB. Edit `ALLOWED` in `worker/worker.js` if you host elsewhere.
 
 ## Notes
 
