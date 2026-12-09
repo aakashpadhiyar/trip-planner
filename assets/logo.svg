@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 140" role="img" aria-label="Trip Planner">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffa468"/>
+      <stop offset="1" stop-color="#ff6a1f"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(6 6) scale(.25)">
+    <rect width="512" height="512" rx="116" fill="url(#g)"/>
+    <path d="M120 392 C 160 300, 250 400, 312 336" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-dasharray="1 36" opacity=".9"/>
+    <circle cx="120" cy="392" r="24" fill="#fff"/>
+    <path d="M332 84a104 104 0 0 1 104 104c0 74-104 178-104 178S228 262 228 188A104 104 0 0 1 332 84z" fill="#fff"/>
+    <circle cx="332" cy="188" r="40" fill="#ff7a2f"/>
+    <path d="M316 190l32-14-12 34-8-14z" fill="#fff"/>
+  </g>
+  <text x="152" y="88" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#14141f">Trip<tspan fill="#ff7a2f"> Planner</tspan></text>
+  <text x="155" y="118" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="19" font-weight="600" letter-spacing="3" fill="#6b6b7b">AI TRAVEL ITINERARIES</text>
+</svg>
