@@ -3,7 +3,7 @@
 // 2. Pollinations direct from the browser: works from a plain file, but capped (~1500 tokens, 1 reply/45s).
 // Not usable without an account/credits (tested): g4f.space (402 "no credits"), gen.pollinations.ai (401), Kilo /gateway (401).
 // Paste your deployed Cloudflare Worker URL here (see worker/) so the hosted GitHub Pages site can use Kilo too.
-const WORKER = '';
+const WORKER = 'https://trip-planner-ai.aakashpadhiyar.workers.dev';
 const KILO = {name: 'Kilo free', model: 'kilo-auto/free', max: 6000};
 const POLL = {name: 'Pollinations', url: 'https://text.pollinations.ai/openai', model: 'openai', max: 8000, json: true};
 const ICON = {flight: '✈️', train: '🚆', bus: '🚌', car: '🚗', taxi: '🚕', metro: '🚇', auto: '🛺', ferry: '⛴️', walk: '🚶'};

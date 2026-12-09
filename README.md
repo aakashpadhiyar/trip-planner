@@ -53,7 +53,9 @@ Tried in order, with automatic fallback on any error (429, 5xx, bad JSON):
 
 Tested and **not usable** without an account or credits: `g4f.space` (402 "no cake credits"), `gen.pollinations.ai` (401, needs a key), Kilo `/api/gateway` (401). Puter.js is a browser SDK that needs the visitor to sign in; not wired in. Kilo exposes no rate-limit headers, so the actual limit is unknown.
 
-## Optional: faster AI on GitHub Pages (Cloudflare Worker, free)
+## Faster AI on GitHub Pages (Cloudflare Worker, free)
+
+Deployed at `https://trip-planner-ai.aakashpadhiyar.workers.dev` and already set as `WORKER` in `js/app.js`. To deploy your own:
 
 ```bash
 cd worker
