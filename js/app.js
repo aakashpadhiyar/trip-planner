@@ -41,7 +41,7 @@ async function call(p, text, retried) {
     statusEl.innerHTML = prev;
     return call(p, text, true);
   }
-  if (r.status === 403) throw new Error(p.name + ' blocks requests from websites (it wants a sign-in). Run the app locally with `node server.js` to use the free Kilo AI instead');
+  if (r.status === 403) throw new Error(p.name + ' rejected this page (it blocks localhost and file:// pages). Run `node server.js` and open http://localhost:8765 to use the free Kilo AI instead');
   if (!r.ok) throw new Error(p.name + ' returned ' + r.status);
   const m = ((await r.json()).choices?.[0]?.message?.content || '').match(/\{[\s\S]*\}/); // tolerate stray text/fences
   if (!m) throw new Error(p.name + ' reply was not JSON');

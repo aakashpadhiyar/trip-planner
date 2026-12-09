@@ -29,7 +29,7 @@ then open http://localhost:8765 (no install, no dependencies — Node 18+).
 
 **Plain mode:** open `index.html` directly in a browser. Works, but slower (see providers below).
 
-> **GitHub Pages:** the hosted site is static, so it needs the Cloudflare Worker below to reach the free Kilo AI (Pollinations rejects website requests). Without it, search, map and place suggestions still work but generating a plan shows an error.
+> **GitHub Pages:** the hosted site works out of the box through the Pollinations fallback (about 2 minutes per plan, measured ~100 s). Deploy the Cloudflare Worker below for the faster Kilo path (about 1 minute).
 
 ## Project structure
 
@@ -49,11 +49,11 @@ Tried in order, with automatic fallback on any error (429, 5xx, bad JSON):
 | Provider | How | Notes |
 |---|---|---|
 | **Kilo free gateway** (`kilo-auto/free`) | via `server.js` (`/ai`) | Default. No reply-size cap; the 3 parts of a plan run in parallel (~1 min total). The gateway sends no CORS headers, hence the local proxy. |
-| **Pollinations** | direct from the browser | Fallback, **works only from `file://` / localhost** — from a website (e.g. GitHub Pages) it answers `403 Missing Turnstile token`. Capped at ~1500 tokens per reply and 1 reply per 45 s per IP, so parts run one at a time (~2 min). |
+| **Pollinations** | direct from the browser | Fallback. Works from the hosted GitHub Pages site, but answers `403 Missing Turnstile token` from `localhost` / `file://` pages (use `node server.js` there). Capped at ~1500 tokens per reply and 1 reply per 45 s per IP, so parts run one at a time (~2 min). |
 
 Tested and **not usable** without an account or credits: `g4f.space` (402 "no cake credits"), `gen.pollinations.ai` (401, needs a key), Kilo `/api/gateway` (401). Puter.js is a browser SDK that needs the visitor to sign in; not wired in. Kilo exposes no rate-limit headers, so the actual limit is unknown.
 
-## Deploy the AI proxy for GitHub Pages (Cloudflare Worker, free)
+## Optional: faster AI on GitHub Pages (Cloudflare Worker, free)
 
 ```bash
 cd worker
