@@ -46,7 +46,7 @@ Tried in order, with automatic fallback on any error (429, 5xx, bad JSON):
 | Provider | How | Notes |
 |---|---|---|
 | **Kilo free gateway** (`kilo-auto/free`) | via `server.js` (`/ai`) | Default. No reply-size cap; the 3 parts of a plan run in parallel (~1 min total). The gateway sends no CORS headers, hence the local proxy. |
-| **Pollinations** | direct from the browser | Fallback. Capped at ~1500 tokens per reply and 1 reply per 45 s per IP, so parts run one at a time (~2 min). |
+| **Pollinations** | direct from the browser | Fallback, **works only from `file://` / localhost** — from a website (e.g. GitHub Pages) it answers `403 Missing Turnstile token`. Capped at ~1500 tokens per reply and 1 reply per 45 s per IP, so parts run one at a time (~2 min). |
 
 Tested and **not usable** without an account or credits: `g4f.space` (402 "no cake credits"), `gen.pollinations.ai` (401, needs a key), Kilo `/api/gateway` (401). Puter.js is a browser SDK that needs the visitor to sign in; not wired in. Kilo exposes no rate-limit headers, so the actual limit is unknown.
 
