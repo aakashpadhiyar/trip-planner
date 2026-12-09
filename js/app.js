@@ -1,8 +1,10 @@
 // AI providers, tried in order. All keyless/free.
-// 1. Kilo free gateway via local proxy (node server.js): no reply-size cap, parallel requests → fastest.
+// 1. Kilo free gateway via a proxy: local `node server.js` (/ai) or the Cloudflare Worker (WORKER): no reply-size cap, parallel requests → fastest.
 // 2. Pollinations direct from the browser: works from a plain file, but capped (~1500 tokens, 1 reply/45s).
 // Not usable without an account/credits (tested): g4f.space (402 "no credits"), gen.pollinations.ai (401), Kilo /gateway (401).
-const KILO = {name: 'Kilo free', url: 'ai', model: 'kilo-auto/free', max: 6000};
+// Paste your deployed Cloudflare Worker URL here (see worker/) so the hosted GitHub Pages site can use Kilo too.
+const WORKER = '';
+const KILO = {name: 'Kilo free', model: 'kilo-auto/free', max: 6000};
 const POLL = {name: 'Pollinations', url: 'https://text.pollinations.ai/openai', model: 'openai', max: 8000, json: true};
 const ICON = {flight: '✈️', train: '🚆', bus: '🚌', car: '🚗', taxi: '🚕', metro: '🚇', auto: '🛺', ferry: '⛴️', walk: '🚶'};
 
@@ -47,11 +49,15 @@ async function call(p, text, retried) {
 }
 
 const LOCAL = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
-const proxyUp = fetch('ai').then(r => r.ok, () => false); // true only when served by server.js
+const kiloUrl = (async () => { // first reachable Kilo proxy: local server, else the Worker
+  for (const u of ['ai', WORKER]) if (u && await fetch(u).then(r => r.ok, () => false)) return u;
+  return null;
+})();
 let queue = Promise.resolve(); // Pollinations allows one reply at a time
 const slow = text => queue = queue.catch(() => {}).then(() => call(POLL, text));
 async function ask(text) {
-  if (await proxyUp) try { return await call(KILO, text); } catch (e) { console.warn(e.message + ' — falling back'); }
+  const url = await kiloUrl;
+  if (url) try { return await call({...KILO, url}, text); } catch (e) { console.warn(e.message + ' — falling back'); }
   return slow(text);
 }
 
@@ -225,7 +231,7 @@ form.onsubmit = async e => {
   t.from = form.from.value.trim(); t.to = form.to.value.trim();
   statusEl.className = '';
   const d = {};
-  const fast = await proxyUp;
+  const fast = !!(await kiloUrl);
   const run = async text => { Object.assign(d, await ask(text)); render(t, d); };
   try {
     statusEl.innerHTML = fast
