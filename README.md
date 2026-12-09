@@ -61,7 +61,7 @@ npx wrangler login      # once, opens the browser
 npx wrangler deploy     # prints https://trip-planner-ai.<you>.workers.dev
 ```
 
-Paste that URL into `const WORKER = ''` in `js/app.js`, commit and push. The Worker only forwards chat requests from `https://aakashpadhiyar.github.io` (and localhost), fixes the model to `kilo-auto/free`, caps output at 8000 tokens and rejects bodies over 20 KB. Edit `ALLOWED` in `worker/worker.js` if you host elsewhere.
+Paste that URL into `const WORKER = ''` in `js/app.js`, commit and push. The Worker only forwards chat requests from `https://aakashpadhiyar.github.io` (and localhost), only allows two free models (`kilo-auto/free`, `nvidia/nemotron-3.5-lightning:free`), caps output at 8000 tokens and rejects bodies over 100 KB. The same Worker also serves [StudyAI](https://github.com/aakashpadhiyar/studyai-web). Edit `ALLOWED` in `worker/worker.js` if you host elsewhere.
 
 ## Notes
 

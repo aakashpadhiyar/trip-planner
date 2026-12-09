@@ -2,7 +2,8 @@
 // Deploy: cd worker && npx wrangler deploy   (free Cloudflare account, no card)
 const KILO = 'https://api.kilo.ai/api/openrouter/chat/completions';
 const ALLOWED = ['https://aakashpadhiyar.github.io', 'http://localhost:8765']; // sites allowed to call this proxy
-const MAX_BODY = 20000; // bytes; a trip prompt is ~2 KB
+const MAX_BODY = 100000; // chars; trip prompts are ~2 KB, StudyAI sends ~8 KB of book text plus chat history
+const MODELS = ['kilo-auto/free', 'nvidia/nemotron-3.5-lightning:free']; // free models the apps may pick (default: first)
 const MAX_TOKENS = 8000;
 
 export default {
@@ -26,11 +27,11 @@ export default {
     let body;
     try { body = JSON.parse(text); } catch { return reply('{"error":"bad json"}', 400); }
 
-    // only forward what the app sends: fixed free model, capped output
+    // only forward what the apps send: an allow-listed free model, capped output
     const r = await fetch(KILO, {
       method: 'POST',
       headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({model: 'kilo-auto/free', messages: body.messages, max_tokens: Math.min(+body.max_tokens || MAX_TOKENS, MAX_TOKENS)}),
+      body: JSON.stringify({model: MODELS.includes(body.model) ? body.model : MODELS[0], messages: body.messages, max_tokens: Math.min(+body.max_tokens || MAX_TOKENS, MAX_TOKENS)}),
     });
     return reply(await r.text(), r.status);
   },
